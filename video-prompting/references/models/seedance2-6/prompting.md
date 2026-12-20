@@ -34,6 +34,11 @@ Return one line of prompt text by default. Keep model, duration, resolution, asp
 
 > Continue the skating clip as the skater coasts out of the shade. Follow her from the same side as she steps off and catches the board by its nose. The wheel hum fades.
 
+## Optional techniques from creator reports
+
+- **Plan precise cuts.** If the tool accepts video references, try a rough storyboard or blockout clip with the cuts already in place. Use it for timing, framing and movement, and a separate still for appearance. One [chase scene creator](https://www.reddit.com/r/HiggsfieldAI/comments/1yo1ekh/testing_seedance_26_a_7shot_chase_planned_in/) reported seven shots in one generation, though some umbrellas floated.
+- **Give the payoff its own shot.** Name the action viewers must see and the reaction it triggers. In one [night market scene](https://www.reddit.com/r/aifilmmaking/comments/1yo0phs/same_prompt_3_models_seedance_25_vs_seedance_26/), the dog appeared too late to explain the woman’s laughter. If a busy sequence drops the reveal, generate that shot separately.
+
 ## Adapt to the platform when known
 
 For the dancer example, attach the portrait as the appearance reference and the rehearsal clip as the motion reference. Keep the stage, lighting and camera directions in the text. If the tool provides a reference picker, insert the corresponding asset where its role appears. Verify the attachment order before using numbered tags. Keep setup instructions outside the prompt.
