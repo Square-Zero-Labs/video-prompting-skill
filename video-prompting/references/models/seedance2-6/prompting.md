@@ -1,6 +1,6 @@
 # Seedance 2.6 prompting
 
-Use this guide for explicit Seedance 2.6 requests. The [BytePlus release notes](https://ai.byteplus.com/ark/region%3Aap-southeast-1/docs/model-release-announcement) highlight fast motion, visual aesthetics and instruction following. The shot directions below are creative suggestions.
+Use this guide for explicit Seedance 2.6 requests. Write the shot in plain language first. If the platform is unknown, refer to assets by role, such as “the portrait” or “the rehearsal clip”. Ask which tool the user has only when they need exact tags, controls or a feature that may be unavailable.
 
 ## Build the prompt
 
@@ -22,24 +22,27 @@ Return one line of prompt text by default. Keep model, duration, resolution, asp
 
 > He pivots on his front foot and snaps the umbrella open. The camera rises with the canopy and settles into the closing overhead view as rain drums on the fabric.
 
-**Omni references.** Identify assets using the interface's labels. Distinguish borrowing motion from editing the source.
+**Mixed references.** Identify which asset supplies appearance and which supplies motion. Describe the new scene separately.
 
-> The dancer from @Image 1 follows the footwork in @Video 1 on a dark stage. A strip of amber backlight outlines her coat as she turns. Hold the wide view through her final step.
+> The dancer from the portrait follows the footwork in the rehearsal clip on a dark stage. A strip of amber backlight outlines her coat as she turns. Hold the wide view through her final step.
 
-**Edit.** Name the target clip, use a clear change verb and specify what survives the edit. ModelArk requires a 4–30 second source, adaptive ratio and automatic duration (`-1`).
+**Edit.** Name the target clip, use a clear change verb and specify what survives the edit.
 
-> Replace the skater’s jacket in @Video 1 with the silver windbreaker from @Image 1. Preserve the folds at her elbows, her landing, the camera path and the wheel sounds.
+> Replace the skater’s jacket in the skating clip with the silver windbreaker from the product photo. Preserve the folds at her elbows, her landing, the camera path and the wheel sounds.
 
 **Extend.** Say “continue” and begin at the boundary of the supplied clip. Carry through the direction of travel and sound.
 
-> Continue @Video 1 as the skater coasts out of the shade. Follow her from the same side as she steps off and catches the board by its nose. The wheel hum fades.
+> Continue the skating clip as the skater coasts out of the shade. Follow her from the same side as she steps off and catches the board by its nose. The wheel hum fades.
 
-## Settings outside the prompt
+## Adapt to the platform when known
 
-These settings apply to standard Seedance 2.6 on BytePlus ModelArk. Confirm the available controls in the user's interface before recommending settings for another provider or app.
+For the dancer example, attach the portrait as the appearance reference and the rehearsal clip as the motion reference. Keep the stage, lighting and camera directions in the text. If the tool provides a reference picker, insert the corresponding asset where its role appears. Verify the attachment order before using numbered tags. Keep setup instructions outside the prompt.
 
-- The [Seedance 2.6 tutorial](https://docs.byteplus.com/en/docs/modelark/seedance-2-6) lists 720p, 1080p and 4K. For a preview, suggest an ordinary 720p generation. Draft mode is unavailable. A higher-resolution rerun can change the take.
-- For ordinary generation, use automatic duration or choose 4–30 seconds to fit the action. Check the [ModelArk task API](https://docs.byteplus.com/en/docs/modelark/create-video-generation-task-api) for mode-specific requirements.
+- **[BytePlus ModelArk tutorial](https://docs.byteplus.com/en/docs/modelark/seedance-2-6).** Its examples use spaced labels. With one image and one clip, begin with “The dancer from `@Image 1` follows the footwork in `@Video 1` on a dark stage.” ModelArk excludes Draft for this model.
+- **[fal reference API](https://fal.ai/models/bytedance/seedance-2.6/reference-to-video/api).** For the same inputs, begin with “The dancer from `@Image1` follows the footwork in `@Video1` on a dark stage.” Number each media type separately. Use the [image endpoint](https://fal.ai/models/bytedance/seedance-2.6/image-to-video/api) for a starting frame and optional ending frame, or the [text endpoint](https://fal.ai/models/bytedance/seedance-2.6/text-to-video/api) for text alone.
+- **[Runway editor](https://help.runwayml.com/hc/en-us/articles/58708917159315-Creating-videos-with-Seedance-2-6).** Choose References for the dancer example or text alone. Choose Keyframes to connect opening and closing images. Choose Edit to change a clip or Extend to continue it. Runway lists no Draft mode.
+- **[Higgsfield launch guide](https://higgsfield.ai/blog/seedance-2-6-on-higgsfield).** Upload the portrait and rehearsal clip, then use `@` in the editor to tag each where it appears. Use the labels the editor supplies.
+- **[Dreamina interface](https://dreamina.capcut.com/seedance/seedance-2-6).** Dreamina advertises a Draft preview. If the selected interface offers it, check the dancer’s footwork and final pose before requesting a final render.
 
 ## Refine a miss
 
@@ -47,6 +50,7 @@ Change one thing per attempt and compare the same moment across takes.
 
 - **Landing disappears.** Hold a wide side view through contact before adding a tracking move.
 - **Subject blends into the set.** Move the brightest background detail away from the action or add a rim light.
-- **Edit changes the performance.** Isolate one replacement and restate the original timing. If ModelArk interprets it as a new scene, check the source assignment and select the edit task explicitly outside the prompt.
+- **Edit changes the performance.** Isolate one replacement and restate the original timing. If a new scene appears, check that the clip is selected as the edit target.
 - **Continuation repeats the stunt.** Start with the first unfinished movement and drop the recap.
-- **ModelArk rejects the request.** Verify the resolution, remove any Draft settings or task IDs, then check the selected mode's ratio and duration requirements before rewriting the scene.
+- **References get mixed up.** Check the attachments and labels. Give each asset a distinct role and remove any competing descriptions.
+- **The request fails before rendering.** Check the selected tool’s input, duration and output constraints before rewriting the scene.
