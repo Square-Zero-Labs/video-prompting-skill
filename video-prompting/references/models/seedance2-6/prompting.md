@@ -1,20 +1,14 @@
 # Seedance 2.6 prompting
 
-Use for explicit Seedance 2.6 requests. This comparison covers the standard models on BytePlus ModelArk. Check the user's interface before recommending settings. Flash variants, other providers and consumer apps may expose different options. Do not carry over the fal settings from the 2.5 guide.
+Use this guide for explicit Seedance 2.6 requests. The [BytePlus release notes](https://ai.byteplus.com/ark/region%3Aap-southeast-1/docs/model-release-announcement) highlight fast motion, visual aesthetics and instruction following. The shot directions below are creative suggestions.
 
-## What changes from 2.5
+## Build the prompt
 
-- **Motion, composition and instructions.** The [BytePlus release notes](https://ai.byteplus.com/ark/region%3Aap-southeast-1/docs/model-release-announcement) report improvements in fast motion, visual aesthetics and instruction following. Treat these as vendor claims. The techniques below are creative suggestions, with no guarantee of a particular result.
-- **Preview workflow.** The [ModelArk tutorial](https://docs.byteplus.com/en/docs/modelark/seedance-2-6) lists 720p, 1080p and 4K for 2.6. Standard 2.5 also offers 480p and the two-step Draft workflow. For a 2.6 preview, suggest an ordinary 720p generation if requested. Omit Draft settings and Draft task IDs. A higher-resolution rerun can change the take.
-- **Shared capabilities.** Both support text, opening or paired frames, mixed image/video/audio references, edits and extensions. Both allow 4–30 seconds or automatic duration for ordinary generation. [ByteDance's 2.5 overview](https://seed.bytedance.com/en/seedance2_5) already describes long shots, audio, reference control and editing. Check the [task API](https://docs.byteplus.com/en/docs/modelark/create-video-generation-task-api) for mode-specific limits.
-
-## Direct the shot
-
-Ask only for missing details that affect the shot. For layered action, establish the available time, where cuts are allowed and what must be visible at the end.
-
-1. **Make fast motion readable.** Give the subject a path, a point of contact and a visible recovery. Pick one camera response. Let a fixed landmark show how far the subject moves.
-2. **Compose around the peak action.** Choose a background that separates the silhouette and a light source that reveals the material in motion. Specify where the camera settles.
-3. **Prioritize instructions.** Assign each reference one job. Separate what changes from what stays fixed. Tie sound to a visible event and give each spoken line a speaker.
+1. **Choose the input.** Start from text, a supplied opening frame, paired frames or a set of references. If a clip is supplied, determine whether to borrow its motion, edit it or continue it.
+2. **Plan the ending.** Ask only for details that change the shot. For layered action, establish the available time, where cuts are allowed and what must be visible at the end.
+3. **Write the action in order.** For fast motion, give the subject a path, a point of contact and a visible recovery. Let a fixed landmark show how far the subject moves.
+4. **Compose around the peak action.** Choose a background that separates the silhouette and a light source that reveals the material in motion. Pick one camera move and specify where it settles.
+5. **Prioritize instructions.** Assign each reference one job. Separate what changes from what stays fixed. Tie sound to a visible event and give each spoken line a speaker.
 
 Return one line of prompt text by default. Keep model, duration, resolution, aspect ratio and controls outside it. Give a separate recommended-parameters line only when requested or specified.
 
@@ -40,6 +34,13 @@ Return one line of prompt text by default. Keep model, duration, resolution, asp
 
 > Continue @Video 1 as the skater coasts out of the shade. Follow her from the same side as she steps off and catches the board by its nose. The wheel hum fades.
 
+## Settings outside the prompt
+
+These settings apply to standard Seedance 2.6 on BytePlus ModelArk. Confirm the available controls in the user's interface before recommending settings for another provider or app.
+
+- The [Seedance 2.6 tutorial](https://docs.byteplus.com/en/docs/modelark/seedance-2-6) lists 720p, 1080p and 4K. For a preview, suggest an ordinary 720p generation. Draft mode is unavailable. A higher-resolution rerun can change the take.
+- For ordinary generation, use automatic duration or choose 4–30 seconds to fit the action. Check the [ModelArk task API](https://docs.byteplus.com/en/docs/modelark/create-video-generation-task-api) for mode-specific requirements.
+
 ## Refine a miss
 
 Change one thing per attempt and compare the same moment across takes.
@@ -48,4 +49,4 @@ Change one thing per attempt and compare the same moment across takes.
 - **Subject blends into the set.** Move the brightest background detail away from the action or add a rim light.
 - **Edit changes the performance.** Isolate one replacement and restate the original timing. If ModelArk interprets it as a new scene, check the source assignment and select the edit task explicitly outside the prompt.
 - **Continuation repeats the stunt.** Start with the first unfinished movement and drop the recap.
-- **A migrated request fails before rendering.** Check for 480p or Draft settings first, then verify the mode's ratio and duration rules before rewriting the scene.
+- **ModelArk rejects the request.** Verify the resolution, remove any Draft settings or task IDs, then check the selected mode's ratio and duration requirements before rewriting the scene.
