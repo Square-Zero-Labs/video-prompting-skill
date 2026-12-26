@@ -1,0 +1,76 @@
+# HappyWan and HappyWan Prime
+
+Use this guide for HappyWan (Happy Wan) and HappyWan Prime. Keep model selection and generation settings outside the prompt.
+
+## Choose the task
+
+Infer the task from the brief and attachments. Ask only about ambiguities that change the result. For example, “Should the video start on this photo, or should it just show the same person?”
+
+- **Text to video.** Place the subject in a scene and describe what happens in causal order. Add framing, light and sound where they change the result.
+- **First frame, last frame or both.** Start from the supplied pose, work toward the landing pose, or connect the two with plausible movement. Respect the frame composition. Describe what moves and how the camera follows. Use the interface’s frame slots when available.
+- **Reference to video.** Generate a new scene. Assign each asset a job using the rules below. A likeness or style reference leaves the opening composition free.
+- **Edit.** Identify the source clip, the object or sound to change, and what must stay intact. For a local edit, specify the source time range and preserve everything outside it. For dialogue replacement, name the speaker and give the exact replacement line.
+- **Extend.** Specify before, after or both. Match direction of travel, pose, camera speed and sound at the join. Describe new action without replaying the source. For a bridge between clips in a supporting interface, name the clips in order and describe the missing movement.
+
+## Bind the references
+
+Preserve the interface’s asset labels. In HappyWan examples, count from one **within each media type** in upload order. An image, a video, another image and an audio file become `@Image1`, `@Video1`, `@Image2` and `@Audio1`. Keep existing labels such as `@图1` or `@视频1`. Never invent uploads. Confirm the mapping if two assets could trade roles.
+
+State which feature to borrow, where it applies and what to ignore. Put shared assignments up front and shot-specific instructions in the relevant shot. For a motion clip, distinguish actor movement from camera movement and cutting rhythm. For a storyboard grid, specify panel order. For audio, distinguish voice quality from spoken words, timing or ambience.
+
+## Write the prompt
+
+Default to one line of natural prose for a single shot. For several shots or complex references, use separate lines in this order, omitting unused parts.
+
+1. **Overview.** Give the visual style, central event and tone in one sentence.
+2. **References.** Map assets to people, objects, locations, movement or sound.
+3. **Overall setup.** Establish layout, lighting, recurring props, wardrobe, voices and constraints that hold throughout.
+4. **Shots.** Number each shot. Give the subject’s starting position, action, visible result, framing or camera move, and sound cue. Carry gaze, screen direction and prop ownership across cuts.
+
+Use shot numbers alone unless precise timing matters. For timed cuts, confirm the available duration if unknown and use consecutive ranges that fit it. Distinguish source timestamps from output shot times. Omit standalone clip length and technical settings. Model Studio truncates prompts beyond 25,000 characters.
+
+Show emotion through a change in behavior. Attribute quoted dialogue to a speaker, specify delivery or language when relevant, and leave room for reactions. If speech feels rushed, shorten the line or give it a longer beat. Tie sounds to visible events. Pair exclusions with what should remain, as in “No music. Keep the wheel clicks and street noise.”
+
+## Examples
+
+### Text to video
+
+> In a sunlit repair shop, a mechanic spins a bicycle wheel and leans in. Track slowly toward the rim. A click repeats with each turn. Her eyes narrow as she stops the wheel with one finger and the clicking cuts out.
+
+### First and last frames
+
+> The folded paper boat slips from the fingertips and lands upright in the gutter. Tilt down with it, then ease into the supplied final framing as the current carries it toward the grate.
+
+### Mixed references and timed cuts
+
+> A quiet documentary scene follows a projectionist bringing an old cinema back to life.
+>
+> Use @Image1 for the projectionist’s face and jacket, @Image2 for the booth layout and @Audio1 for her speaking voice only.
+>
+> Keep the projector on screen right. The booth stays dim, lit by a small amber lamp.
+>
+> Shot 1 (0:00–0:04). Medium side view. She reaches right and flips the switch. The motor sputters, then catches.
+>
+> Shot 2 (0:04–0:09). Cut to her profile, still facing right. Borrow only the slow push-in from @Video1. A beam lights her cheek. Over the steady motor hum she whispers, “There you are.”
+
+### Local edit
+
+> From 0:02 to 0:05 in @Video1, change only the reflection in the window to a passing train. Preserve the actor, camera path and original sound. Leave the rest of the clip unchanged.
+
+### Extension
+
+> Continue after the end of @Video1. The cyclist keeps rolling left at the same speed as the camera tracks alongside. She coasts under the arch and the tire noise begins to echo.
+
+## Model Studio settings
+
+Only include settings separately when requested. Check the selected interface before applying these API conventions to another provider.
+
+- Generation supports automatic duration or a fixed 2–45 seconds. Choose fixed timing for a precisely scheduled sequence.
+- For edits use `reference_task_type=edit`, `ratio=adaptive` and `duration=-1`.
+- For extension use `reference_task_type=extend`, `ratio=adaptive` and video input only. One-way extension returns just the new segment. For extension on both ends, duration covers the entire result including the source.
+
+## Alibaba Cloud sources
+
+- [Prompt guide and worked examples](https://www.alibabacloud.com/help/en/model-studio/happywan-video-generation-prompt-guide)
+- [Generation modes and media ordering](https://www.alibabacloud.com/help/en/model-studio/happywan-guide)
+- [API constraints and output behavior](https://www.alibabacloud.com/help/en/model-studio/happywan-video-generation-api-reference)
