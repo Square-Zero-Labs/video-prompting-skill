@@ -18,6 +18,14 @@ Preserve the interface’s asset labels. In HappyWan examples, count from one **
 
 State which feature to borrow, where it applies and what to ignore. Put shared assignments up front and shot-specific instructions in the relevant shot. For a motion clip, distinguish actor movement from camera movement and cutting rhythm. For a storyboard grid, specify panel order. For audio, distinguish voice quality from spoken words, timing or ambience.
 
+### Keeping a cast consistent across cuts
+
+When separate images are available, give each recurring person a distinct identity reference and use a separate image for the location. Reuse the same role names across cuts. If the location image supplies the layout only, say so and choose the framing for each shot independently.
+
+> Use @Image1 for the conductor and @Image2 for the passenger. Take only the station layout from @Image3. Open tight on the passenger folding a ticket. Cut to a wide view from across the tracks as the conductor steps down beside the passenger.
+
+This pattern appears in [Maxescu’s resort scene](https://www.evalcases.com/cases/maxescu-happywan-resort-reference-board), [Ivanka Humeniuk’s multi-location shoot](https://www.evalcases.com/cases/ivanka-humeniuk-happywan-746229) and [happy20250912’s two-character comedy](https://github.com/EvoLinkAI/awesome-happywan-video-use-cases/blob/main/usecases/happywan-2130487170586779898.md). [Yukai DaiShikyo’s action scene](https://github.com/EvoLinkAI/awesome-happywan-video-use-cases/blob/main/usecases/happywan-2130496793255506291.md) also uses distinct references for the two opponents.
+
 ## Write the prompt
 
 Default to one line of natural prose for a single shot. For several shots or complex references, use separate lines in this order, omitting unused parts.
