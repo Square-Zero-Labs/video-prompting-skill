@@ -42,7 +42,8 @@ To add a new workflow later: create `references/workflows/<workflow>.md`, then a
 
 These rules apply to every video model reference:
 
-- Never include the model name, model version, duration, aspect ratio, resolution, or API/control parameter names in the final prompt text except for MiniMax H3 alignment instructions and shot timestamps, or HappyWan shot and source timestamps when precise timing is needed.
+- Keep model names, versions, standalone clip length, aspect ratio, resolution, and API/control parameter names out of the final prompt.
+- Preserve timing required by the selected model’s prompt schema, including MiniMax H3 alignment instructions and shot timestamps, Seedance 2.5 timeline blocks, and Seedance 2.6 fixed time ranges. HappyWan also allows optional shot or source timestamps when precise timing matters.
 - Otherwise, use duration only as internal planning context for how many action beats the prompt can support.
 - If the user asks for parameters or the model requires them, provide them outside the prompt in a separate recommended-parameters line.
 - For image-to-video, treat the image as the visual anchor. Do not describe the image in depth unless the user asks for an image analysis or a detail must change. Focus the prompt on motion, camera, emotion/performance, and audio.
@@ -96,7 +97,7 @@ For character sheets: open `references/workflows/character-sheets.md` and follow
 Draft the prompt using the structure and constraints from the markdown file you selected in Step 3.
 
 For video prompts: follow the chosen model’s `prompting.md` exactly, including its preferred section order, dialogue/audio format, and any shot-structure guidance.
-Before returning a video prompt, remove any prompt-internal references to model name/version, clip length, aspect ratio, resolution, or generation settings except timing allowed by the global rules above.
+Before returning a video prompt, remove generation settings and standalone clip length. Preserve all timing allowed by the global rules above.
 
 For character sheets: follow `references/workflows/character-sheets.md` exactly, including layout, consistency constraints, and expression-row guidance.
 
