@@ -18,6 +18,14 @@ Preserve the interface’s asset labels. In HappyWan examples, count from one **
 
 State which feature to borrow, where it applies and what to ignore. Put shared assignments up front and shot-specific instructions in the relevant shot. For a motion clip, distinguish actor movement from camera movement and cutting rhythm. For a storyboard grid, specify panel order. For audio, distinguish voice quality from spoken words, timing or ambience.
 
+### Community-reported workflows for references
+
+These Reddit reports describe experiments. Some posts promote services. Check the result against your intended shot before relying on the technique.
+
+**Preview a complex camera move.** Try a [rough blockout video](https://www.reddit.com/r/HiggsfieldAI/comments/1yjcilh/happy_wan_is_actually_insane_one_prompt_one_18s/) made with simple shapes to show the camera path and timing. Supply the character’s appearance separately. Check the actual framing at key moments, since the camera may deviate from the preview.
+
+> Follow @Video1 only for the camera path and timing. Use @Image1 for the conductor’s appearance. Replace the blockout shapes with an iron footbridge and a glass station roof. Sweep under the bridge and rise to meet the conductor at eye level.
+
 ### Keeping a cast consistent across cuts
 
 When separate images are available, give each recurring person a distinct identity reference and use a separate image for the location. Reuse the same role names across cuts. If the location image supplies the layout only, say so and choose the framing for each shot independently.
@@ -25,6 +33,8 @@ When separate images are available, give each recurring person a distinct identi
 > Use @Image1 for the conductor and @Image2 for the passenger. Take only the station layout from @Image3. Open tight on the passenger folding a ticket. Cut to a wide view from across the tracks as the conductor steps down beside the passenger.
 
 This pattern appears in [Maxescu’s resort scene](https://www.evalcases.com/cases/maxescu-happywan-resort-reference-board), [Ivanka Humeniuk’s multi-location shoot](https://www.evalcases.com/cases/ivanka-humeniuk-happywan-746229) and [happy20250912’s two-character comedy](https://github.com/EvoLinkAI/awesome-happywan-video-use-cases/blob/main/usecases/happywan-2130487170586779898.md). [Yukai DaiShikyo’s action scene](https://github.com/EvoLinkAI/awesome-happywan-video-use-cases/blob/main/usecases/happywan-2130496793255506291.md) also uses distinct references for the two opponents.
+
+**Across separate generations.** Try the [scene-by-scene workflow](https://www.reddit.com/r/fal/comments/1yf9ocf/happywan_is_magic_i_made_a_full_animated_film/). Reuse a short style paragraph and the same character and location images wherever they recur. For an age or wardrobe change, explicitly select the matching reference for that scene. Check the asset labels again if the upload order changes.
 
 ## Write the prompt
 
@@ -68,6 +78,21 @@ Show emotion through a change in behavior. Attribute quoted dialogue to a speake
 ### Extension
 
 > Continue after the end of @Video1. The cyclist keeps rolling left at the same speed as the camera tracks alongside. She coasts under the arch and the tire noise begins to echo.
+
+## Community-reported workflows for iteration
+
+Offer these options when planning tests or troubleshooting. Keep workflow advice outside the generated prompt.
+
+### Test uncertain motion
+
+Try a [short motion test](https://www.reddit.com/r/Seedance_AI/comments/1ykd3zk/seedance_25_user_trying_happy_wan_wan_40_for/) that isolates the hardest move. If the interface offers a [lower-resolution preview](https://www.reddit.com/r/HiggsfieldAI/comments/1yjcilh/happy_wan_is_actually_insane_one_prompt_one_18s/), use it to judge timing and framing. Check the final render again because the motion and composition can change.
+
+### Repair a missed beat
+
+One [creator’s repair workflow](https://www.reddit.com/r/HiggsfieldAI/comments/1ygq2qt/cozy_studio_made_with_happy_wan_on_higgsfield/) suggests two approaches depending on what went wrong.
+
+- **Missing action.** Start a short pickup shot from a frame just before the gap in the accepted take or from a matching location still. Describe only the missing action and the state needed for the next cut. For example, “The conductor punches the ticket and holds it out, punched corner facing the passenger.”
+- **Identity drift.** If the movement works, try a targeted video edit using the correct character reference. Specify whose appearance to restore and preserve the performance, camera path, lighting and sound. Compare the edit with the original for unintended changes.
 
 ## Model Studio settings
 
